@@ -1,0 +1,1158 @@
+{
+  "baseUrl": "https://nasgascores.com",
+  "auth": {
+    "header": "X-Api-Key",
+    "env": "NASGA_API_KEY"
+  },
+  "tools": [
+    {
+      "name": "listGames",
+      "description": "List games, newest first, a page at a time. Filter by year, month or a search on name and location.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "integer",
+            "description": "Month, 1 to 12."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Season, e.g. 2026."
+          },
+          "search": {
+            "type": "string",
+            "description": "Text to look for in the name (for games, also the location)."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, from 1."
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Per page: up to 2000 (default 20)."
+          },
+          "lite": {
+            "type": "boolean",
+            "description": "true skips counting athletes: faster, and athleteCount is 0."
+          },
+          "requireLinkedScores": {
+            "type": "boolean",
+            "description": "true lists only games that have results."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "createGame",
+      "description": "Create a game. The key's owner becomes its admin. Not safe to retry blindly: a repeat creates a second game. Show the user the details and wait for their yes first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "eventName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The games' name (required)."
+              },
+              "startDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "First day, e.g. \"2026-06-13\" or \"2026-06-13T09:00:00\" (local time, no zone)."
+              },
+              "endDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Last day, for games over several days."
+              },
+              "streetAddress": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Street address."
+              },
+              "city": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "City."
+              },
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "State or province: a US state or Canadian province as its two-letter code or name."
+              },
+              "zip": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Postal code."
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Country name or two-letter code; \"United States\" when left out."
+              },
+              "measurementSystem": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "\"imperial\" or \"metric\"; when left out a new game takes its country's usual units and an edit keeps the game's."
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "About the games."
+              },
+              "websiteUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The games' website."
+              },
+              "registrationUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Where athletes register."
+              },
+              "photo": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A photo as a data URL (data:image/jpeg;base64,…). Null keeps the current photo."
+              },
+              "organization": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The sanctioning organization (GET /api/organizations)."
+              },
+              "organizations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "The organization's id (GET /api/organizations)."
+                    },
+                    "role": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "host, sanctioning or partner; host when left out."
+                    }
+                  },
+                  "description": "An organization chosen for a game: its id and role (host, sanctioning or partner). The list's order is kept."
+                },
+                "description": "All the game's organizations, in order, in place of \"organization\" (only while Organization Pages is on\n            for you). Null uses \"organization\", which changes the first one and leaves the others."
+              },
+              "classes": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "className": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "notes": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "records": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": "Update only: class notes and records by class name. Ignored when creating; results and classes are\n            saved with PUT /api/games/{id}/scores/bulk."
+              },
+              "externalLinks": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": "More links shown on the game's page."
+              },
+              "administrators": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer"
+                },
+                "description": "User ids of more people who manage the game. You're always one (you created it). Null leaves them as they are."
+              },
+              "allowAllNasga": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Update only: let every NASGA member enter results. Left out means no."
+              }
+            },
+            "description": "The JSON body.",
+            "required": [
+              "eventName"
+            ]
+          }
+        },
+        "required": [
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "listGameYears",
+      "description": "List the years that have games.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requireLinkedScores": {
+            "type": "boolean",
+            "description": "true lists only games that have results."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "getGame",
+      "description": "Get one game with every class and each athlete's marks. Distance weights are named hwd and lwd here.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "updateGame",
+      "description": "Replace a game's details. Details left out are cleared, so start from getGame and send back everything to keep. Null photo, measurementSystem and administrators are left as they are. Show the user the changes and wait for their yes first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "eventName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The games' name (required)."
+              },
+              "startDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "First day, e.g. \"2026-06-13\" or \"2026-06-13T09:00:00\" (local time, no zone)."
+              },
+              "endDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Last day, for games over several days."
+              },
+              "streetAddress": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Street address."
+              },
+              "city": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "City."
+              },
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "State or province: a US state or Canadian province as its two-letter code or name."
+              },
+              "zip": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Postal code."
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Country name or two-letter code; \"United States\" when left out."
+              },
+              "measurementSystem": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "\"imperial\" or \"metric\"; when left out a new game takes its country's usual units and an edit keeps the game's."
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "About the games."
+              },
+              "websiteUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The games' website."
+              },
+              "registrationUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Where athletes register."
+              },
+              "photo": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A photo as a data URL (data:image/jpeg;base64,…). Null keeps the current photo."
+              },
+              "organization": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The sanctioning organization (GET /api/organizations)."
+              },
+              "organizations": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "The organization's id (GET /api/organizations)."
+                    },
+                    "role": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "host, sanctioning or partner; host when left out."
+                    }
+                  },
+                  "description": "An organization chosen for a game: its id and role (host, sanctioning or partner). The list's order is kept."
+                },
+                "description": "All the game's organizations, in order, in place of \"organization\" (only while Organization Pages is on\n            for you). Null uses \"organization\", which changes the first one and leaves the others."
+              },
+              "classes": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "className": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "notes": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "records": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": "Update only: class notes and records by class name. Ignored when creating; results and classes are\n            saved with PUT /api/games/{id}/scores/bulk."
+              },
+              "externalLinks": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "description": "More links shown on the game's page."
+              },
+              "administrators": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer"
+                },
+                "description": "User ids of more people who manage the game. You're always one (you created it). Null leaves them as they are."
+              },
+              "allowAllNasga": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Update only: let every NASGA member enter results. Left out means no."
+              }
+            },
+            "description": "The JSON body.",
+            "required": [
+              "eventName"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "getScoreSheet",
+      "description": "Get a game's score sheet, in the shape saveScoreSheet takes. Always read it immediately before saving. Distance weights are named hwfd and lwfd here.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "saveScoreSheet",
+      "description": "Save a game's WHOLE score sheet. Any class or athlete left out is DELETED. Read it with getScoreSheet, change it, and send every class and athlete back. Show the user a table of changes and wait for their yes first.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "classes": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Ignored on save (classes are matched by className); 0 for a new class. Kept so a sheet read from\n            GET …/scores/bulk can be sent back as it is."
+                    },
+                    "className": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "The class, as NASGA names it: one of `GET /api/athletes/classes` (\"Amateur Men A\"), or with\n`isCustom` a name the games use itself (\"Mens Titans\", 2 to 80 characters). This is the class's stable\nidentity across games; the class at these particular games is the game class id in the answer."
+                    },
+                    "notes": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Notes shown on the class card. Null leaves them as they are; \"\" clears them."
+                    },
+                    "isCustom": {
+                      "type": "boolean",
+                      "description": "A class the games named themselves, outside NASGA's catalog. It can set every implement weight."
+                    },
+                    "weights": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "additionalProperties": {
+                        "type": "number"
+                      },
+                      "description": "Implement weights in pounds by event: braemar, open, hwfd, lwfd, hh, lh, sheaf, wob. A standard class throws\nNASGA's standard implements (see the Developers page), so only its `sheaf` can be set; a custom class\ncan set any. Null leaves the weights as they are; `{}` clears them."
+                    },
+                    "caber": {
+                      "type": "object",
+                      "properties": {
+                        "lengthFt": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Length in feet, e.g. 18.5 for 18' 6\". Metric games show it in metres."
+                        },
+                        "weightLb": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Weight in pounds. Metric games show it in kilograms."
+                        }
+                      },
+                      "description": "A class's caber at the games: its length in feet and weight in pounds (either may be unknown)."
+                    },
+                    "eventDetails": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Advanced: the class's stored details as raw JSON (`{\"weights\":{…},\"caber\":{…}}`), as GET /api/games/{id}\nreturns them. Null leaves them as they are. Prefer `weights` and `caber`; don't send both."
+                    },
+                    "gameClassId": {
+                      "type": "integer",
+                      "description": "Ignored on save. The answer gives each class's game class id."
+                    },
+                    "athletes": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "scoreId": {
+                            "type": "integer",
+                            "description": "This result's id: unique across NASGA Scores (one athlete, one class, one games). 0 adds a new result; an\nexisting result keeps its id (send back the id GET …/scores/bulk gave). The answer gives the id of every\nresult saved, new ones included."
+                          },
+                          "athleteId": {
+                            "type": "integer",
+                            "description": "The athlete's NASGA Scores id, from `GET /api/athletes/search?q=` or an earlier save. 0 when you don't\nknow it: the athlete is then matched by exact name (ignoring case), or created. Keep the id the answer gives\nyou against your own athlete id, and send it next time so two athletes with the same name aren't mixed up."
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The athlete's name as it appears on the results."
+                          },
+                          "isPro": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "Pro/Am classes only: true when the athlete threw as a pro (ranked with Pro), false as an amateur (ranked with Amateur A). Null takes Pro when the athlete has results in a Pro class. Ignored in other classes."
+                          },
+                          "points": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "The games' own points for the day (optional; 0 = none). Null keeps the stored value."
+                          },
+                          "unplaced": {
+                            "type": "boolean",
+                            "description": "Listed without a placing: shown below the placed athletes, unnumbered. False places the athlete by their position in the list."
+                          },
+                          "braemar": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Braemar stone. A distance: `34' 2\"` or `34-2` (feet and inches), or `10.42m`. A bare number is read in the game's units (metres for a metric game, decimal feet otherwise). Null or \"\" for no mark."
+                          },
+                          "open": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Open stone. A distance, as for braemar."
+                          },
+                          "hwfd": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Heavy weight for distance (WFD). A distance, as for braemar."
+                          },
+                          "lwfd": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Light weight for distance. A distance, as for braemar."
+                          },
+                          "hh": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Heavy hammer. A distance, as for braemar."
+                          },
+                          "lh": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Light hammer. A distance, as for braemar."
+                          },
+                          "sheaf": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Sheaf toss. A height: `24' 0\"`, `24-0` or `7.32m`."
+                          },
+                          "wob": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Weight over bar. A height, as for sheaf."
+                          },
+                          "caber": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Caber toss: a clock reading for a turned caber (`12:00` is perfect, `11:30`), or the degrees a caber that didn't turn reached (`45°` or `45deg`). A bare 1 to 12 is ambiguous and refused: write 11:00 or 11°."
+                          }
+                        },
+                        "description": "One athlete's result in a class."
+                      },
+                      "description": "The class's athletes in finishing order: the first is 1st. Places are set from this order."
+                    }
+                  },
+                  "description": "One class at the games (\"Amateur Men A\", \"Masters Women 50-59\"…). Classes are matched by `className`, not by\nid: a name the game already has keeps that class and its results, a new name adds a class."
+                },
+                "description": "Every class at the games, each with its athletes in finishing order."
+              }
+            },
+            "description": "The JSON body.",
+            "required": [
+              "classes"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "canEditGame",
+      "description": "Check whether this key can change a game. Always call before a write.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getLeaderboard",
+      "description": "Get the season leaderboard. A search by name ignores the class, gender and age filters.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Exact class name from listClasses. Repeat for several."
+          },
+          "classGroup": {
+            "type": "string",
+            "description": "Pro, Amateur, Masters, Lightweight, Juniors or Adaptive."
+          },
+          "gender": {
+            "type": "string",
+            "description": "Men or Women."
+          },
+          "ageBand": {
+            "type": "string",
+            "description": "Masters age band, e.g. 40-49."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Season, e.g. 2026."
+          },
+          "search": {
+            "type": "string",
+            "description": "Text to look for in the name (for games, also the location)."
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "rank (default), name or total."
+          },
+          "sortDir": {
+            "type": "string",
+            "description": "asc (default) or desc."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, from 1."
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Per page: up to 5000 (default 50)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "searchAthletes",
+      "description": "Find athletes by name (2 or more characters); up to 10 matches.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Part of the athlete's name, 2 or more characters."
+          }
+        },
+        "required": [
+          "q"
+        ]
+      }
+    },
+    {
+      "name": "getAthlete",
+      "description": "Get an athlete's profile and every result. A 404 with mergedInto means the record was combined into that id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getPersonalBests",
+      "description": "Get an athlete's best mark in each event.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getAthleteRanks",
+      "description": "Get an athlete's rank in each of their classes this season. pending: true means ranks are still being worked out; ask again shortly.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getAthleteAchievements",
+      "description": "Get an athlete's wins, podiums, seasons and caber totals.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getRankingBreakdown",
+      "description": "Get the points behind an athlete's ranking, event by event. Can be slow; prefer the breakdown in getLeaderboard rows.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The id of the game or athlete in the path."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "listClasses",
+      "description": "List NASGA's class names, optionally for one gender.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "gender": {
+            "type": "string",
+            "description": "Men or Women."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "getClassTaxonomy",
+      "description": "List classes by group (Pro, Amateur, Masters and so on), with age bands.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "gender": {
+            "type": "string",
+            "description": "Men or Women."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Season, e.g. 2026."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "listAthleteYears",
+      "description": "List seasons with results, optionally for a class, gender or age band.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Exact class name from listClasses. Repeat for several."
+          },
+          "classGroup": {
+            "type": "string",
+            "description": "Pro, Amateur, Masters, Lightweight, Juniors or Adaptive."
+          },
+          "gender": {
+            "type": "string",
+            "description": "Men or Women."
+          },
+          "ageBand": {
+            "type": "string",
+            "description": "Masters age band, e.g. 40-49."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "listOrganizations",
+      "description": "List sanctioning organizations.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "listWorldRecords",
+      "description": "List world records by class, event and implement weight. Needs a key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "listUpcomingGames",
+      "description": "List the next games on the calendar (up to 20).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "1 to 20 (default 4)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "getTopAthletes",
+      "description": "List the top men and women. className is Pro (default), Amateur, Masters or Lightweight; year is a season or all.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "className": {
+            "type": "string",
+            "description": "Pro (default), Amateur, Masters or Lightweight."
+          },
+          "year": {
+            "type": "string",
+            "description": "A season such as 2026, or all."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "1 to 50 (default 5)."
+          }
+        },
+        "required": []
+      }
+    }
+  ],
+  "http": {
+    "listGames": {
+      "method": "GET",
+      "path": "/api/games",
+      "query": [
+        "month",
+        "year",
+        "search",
+        "page",
+        "pageSize",
+        "lite",
+        "requireLinkedScores"
+      ]
+    },
+    "createGame": {
+      "method": "POST",
+      "path": "/api/games",
+      "body": "body"
+    },
+    "listGameYears": {
+      "method": "GET",
+      "path": "/api/games/years",
+      "query": [
+        "requireLinkedScores"
+      ]
+    },
+    "getGame": {
+      "method": "GET",
+      "path": "/api/games/{id}"
+    },
+    "updateGame": {
+      "method": "PUT",
+      "path": "/api/games/{id}",
+      "body": "body"
+    },
+    "getScoreSheet": {
+      "method": "GET",
+      "path": "/api/games/{id}/scores/bulk"
+    },
+    "saveScoreSheet": {
+      "method": "PUT",
+      "path": "/api/games/{id}/scores/bulk",
+      "body": "body"
+    },
+    "canEditGame": {
+      "method": "GET",
+      "path": "/api/games/{id}/can-edit"
+    },
+    "getLeaderboard": {
+      "method": "GET",
+      "path": "/api/athletes",
+      "query": [
+        "className",
+        "classGroup",
+        "gender",
+        "ageBand",
+        "year",
+        "search",
+        "sortBy",
+        "sortDir",
+        "page",
+        "pageSize"
+      ]
+    },
+    "searchAthletes": {
+      "method": "GET",
+      "path": "/api/athletes/search",
+      "query": [
+        "q"
+      ]
+    },
+    "getAthlete": {
+      "method": "GET",
+      "path": "/api/athletes/{id}"
+    },
+    "getPersonalBests": {
+      "method": "GET",
+      "path": "/api/athletes/{id}/personal-bests"
+    },
+    "getAthleteRanks": {
+      "method": "GET",
+      "path": "/api/athletes/{id}/ranks"
+    },
+    "getAthleteAchievements": {
+      "method": "GET",
+      "path": "/api/athletes/{id}/achievements"
+    },
+    "getRankingBreakdown": {
+      "method": "GET",
+      "path": "/api/athletes/{id}/ranking-breakdown"
+    },
+    "listClasses": {
+      "method": "GET",
+      "path": "/api/athletes/classes",
+      "query": [
+        "gender"
+      ]
+    },
+    "getClassTaxonomy": {
+      "method": "GET",
+      "path": "/api/athletes/class-taxonomy",
+      "query": [
+        "gender",
+        "year"
+      ]
+    },
+    "listAthleteYears": {
+      "method": "GET",
+      "path": "/api/athletes/years",
+      "query": [
+        "className",
+        "classGroup",
+        "gender",
+        "ageBand"
+      ]
+    },
+    "listOrganizations": {
+      "method": "GET",
+      "path": "/api/organizations"
+    },
+    "listWorldRecords": {
+      "method": "GET",
+      "path": "/api/world-records"
+    },
+    "listUpcomingGames": {
+      "method": "GET",
+      "path": "/api/dashboard/upcoming-games",
+      "query": [
+        "limit"
+      ]
+    },
+    "getTopAthletes": {
+      "method": "GET",
+      "path": "/api/dashboard/top-athletes",
+      "query": [
+        "className",
+        "year",
+        "limit"
+      ]
+    }
+  }
+}
