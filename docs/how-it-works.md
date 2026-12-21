@@ -40,7 +40,7 @@ A **game** is one event on one date. It has **classes**, such as Amateur Men A. 
 erDiagram
     ORGANIZATION |o--o{ GAME : sanctions
     GAME ||--o{ GAME_CLASS : has
-    CLASS ||--o{ GAME_CLASS : "is held as"
+    NASGA_CLASS ||--o{ GAME_CLASS : "is held as"
     GAME_CLASS ||--o{ RESULT : contains
     ATHLETE ||--o{ RESULT : earns
     ATHLETE |o--o{ WORLD_RECORD : holds
@@ -78,21 +78,16 @@ Three ids are easy to mix up:
 
 ```mermaid
 flowchart TD
-    A["Request arrives"] --> B{"X-Api-Key sent?"}
-    B -->|No| P{"Public data?"}
-    P -->|Yes| OK["200 and JSON"]
-    P -->|No| U["401"]
-    B -->|Yes| V{"Valid and active?"}
-    V -->|No| U
-    V -->|Yes| M{"Has the permission?<br>GET needs Read, the rest need Write"}
-    M -->|No| F["403"]
-    M -->|Yes| C{"Changing a game?"}
-    C -->|No| OK
-    C -->|Yes| E{"Can you<br>change that game?"}
-    E -->|No| F
-    E -->|Yes| X{"Is the data valid?"}
-    X -->|No| Bad["400 and what to fix"]
-    X -->|Yes| OK
+    A["Request arrives"] --> T{"Token?"}
+    T -->|"None, public data"| OK["200 and JSON"]
+    T -->|"Needed but missing,<br>wrong or revoked"| U["401"]
+    T -->|"Lacks Read (GET)<br>or Write (the rest)"| F["403"]
+    T -->|Good| C{"Reading or<br>changing?"}
+    C -->|Reading| OK
+    C -->|Changing| E{"Your game, and<br>valid data?"}
+    E -->|"Not your game"| F
+    E -->|"Not valid"| Bad["400 and what to fix"]
+    E -->|Yes| OK
 ```
 
 A wrong or revoked token gets a `401` even on public data. Every answer to a request with a token has an `X-Request-Id` header.
