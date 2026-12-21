@@ -261,6 +261,6 @@ else Console.WriteLine("Nothing sent. Add --save to update it.");
 
 - For the US, Canada and Australia, `state` must be a real state or province, such as `TX` or `Texas`.
 - To set a photo, send `photo` as a data URL. Leave it out to keep the current one.
-- Deleting a game isn't part of the supported API.
+- A token can't delete a game, claim one, or change an existing game's administrators. Do those on the website.
 
 **Next:** [Save results](07-save-results.md)

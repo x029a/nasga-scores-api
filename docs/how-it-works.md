@@ -96,6 +96,8 @@ A wrong or revoked token gets a `401` even on public data. Every answer to a req
 
 A write token follows its owner's rights on the site. You can change a game if you created it, were made one of its administrators or score keepers, or it's open to all NASGA members. NASGA's site administrators can change any game.
 
+No token can delete a game, claim one, or change who manages an existing one. Those answer `403`; do them on the website.
+
 Ask first with `GET /api/games/{id}/can-edit`. Changes are recorded in the game's audit log under your name.
 
 ## Reading results

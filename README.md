@@ -9,6 +9,7 @@
 <p align="center">
   <a href="docs/api-reference.md"><img alt="API: REST and JSON" src="https://img.shields.io/badge/API-REST%20%2B%20JSON-C22026"></a>
   <a href="openapi/nasga-scores-api.json"><img alt="OpenAPI 3.0" src="https://img.shields.io/badge/OpenAPI-3.0-6BA539?logo=openapiinitiative&logoColor=white"></a>
+  <a href="https://nasgascores.com/api-docs"><img alt="Swagger: live docs" src="https://img.shields.io/badge/Swagger-Live%20docs-85EA2D?logo=swagger&logoColor=white"></a>
   <a href="docs/api-reference.md"><img alt="22 endpoints" src="https://img.shields.io/badge/Endpoints-22-0A7BBB"></a>
   <a href="docs/get-an-api-token.md"><img alt="Auth: X-Api-Key" src="https://img.shields.io/badge/Auth-X--Api--Key-F28C28"></a>
   <a href="ai/README.md"><img alt="AI agents: ready" src="https://img.shields.io/badge/AI%20Agents-Ready-7B2D8E"></a>
@@ -29,6 +30,7 @@
   <a href="docs/get-an-api-token.md">🔑 Get a token</a> •
   <a href="docs/how-it-works.md">🗺️ How it works</a> •
   <a href="docs/api-reference.md">📖 API reference</a> •
+  <a href="https://nasgascores.com/api-docs">🧪 Swagger</a> •
   <a href="guides/README.md">🛠️ Guides</a> •
   <a href="ai/README.md">🤖 AI agents</a>
 </p>
@@ -94,5 +96,6 @@ flowchart LR
 
 - **Keep tokens secret.** Use them on a server or in a script, never in browser code, a repository or a URL.
 - **Be gentle.** There's no published rate limit. Make one request at a time, and cache what you fetch.
-- **Supported endpoints.** The ones documented here are the supported API. Others on [nasgascores.com/api-docs](https://nasgascores.com/api-docs) serve the site itself and may change.
+- **Supported endpoints.** The ones documented here are the supported API. The [Swagger docs](https://nasgascores.com/api-docs) list every endpoint; the others serve the site itself and may change.
+- **Swagger is live.** *Try it out* calls the real site, so a `POST`, `PUT` or `DELETE` there changes real data.
 - **Questions?** Email [contactus@nasgascores.com](mailto:contactus@nasgascores.com). For a request that failed, include its `X-Request-Id`.

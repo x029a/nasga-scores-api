@@ -1,6 +1,6 @@
 # API reference
 
-The 22 supported endpoints. For full field-by-field schemas, use the [OpenAPI spec](../openapi/nasga-scores-api.json).
+The 22 supported endpoints. For full field-by-field schemas, use the [OpenAPI spec](../openapi/nasga-scores-api.json) or the live [Swagger docs](https://nasgascores.com/api-docs), which also list the site's own endpoints.
 
 **Contents:** [Basics](#basics) · [Games](#games) · [Changing games](#changing-games) · [Athletes and rankings](#athletes-and-rankings) · [Reference data](#reference-data) · [Errors](#errors)
 
@@ -162,7 +162,7 @@ You become the game's admin. Only `eventName` is required, but send `startDate` 
 | `description`, `websiteUrl`, `registrationUrl` | |
 | `externalLinks` | A list of `{"url": "…", "label": "…"}` |
 | `photo` | A data URL: `data:image/jpeg;base64,…` |
-| `administrators` | User ids of others who manage it |
+| `administrators` | User ids of others who manage it. Set them when creating; later changes are made on the website |
 
 ```json
 {
@@ -183,6 +183,8 @@ Add classes and results afterwards with the score sheet. If a request times out,
 `PUT /api/games/{id}` · Token: Write, on a game you can change
 
 **Replaces the details.** Takes the same fields as creating, plus `allowAllNasga`, which lets every NASGA member enter results. A field you leave out is cleared, except `photo`, `measurementSystem` and `administrators`, which stay as they are. Leaving out `allowAllNasga` turns it off.
+
+Leave `administrators` out. A token can't change who manages an existing game, so sending a different list answers `403` and saves nothing.
 
 Start from `GET /api/games/{id}`, but note that some names differ:
 

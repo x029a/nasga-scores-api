@@ -36,7 +36,7 @@ NASGA Scores (https://nasgascores.com) holds North American Scottish Highland Ga
 | Set up a game | `POST /api/games`, then the score sheet for its classes |
 | Change a game's details | `GET /api/games/{id}`, then `PUT /api/games/{id}` |
 | Enter or correct results | `GET` then `PUT /api/games/{id}/scores/bulk` |
-| Delete a game, manage tokens or accounts | Not in the API. Send the user to the website. |
+| Delete or claim a game, change its administrators, manage tokens or accounts | Not possible with a token (`403`). Send the user to the website. |
 
 ## Reading
 
@@ -101,7 +101,8 @@ First search for the game, in case it already exists.
 - `externalLinks` is JSON **text** in the `GET`. Parse it and send a **list**.
 - Copy `endDate, city, state, zip, country, measurementSystem, description, websiteUrl, registrationUrl, organization, allowAllNasga` as they are.
 - Leave out `photo`, `administrators` and `classes`, which keeps them. Never send the `photo` address from the `GET`.
-- Change `allowAllNasga` or `administrators` only if the user asks for that by name. They decide who can edit the game.
+- Change `allowAllNasga` only if the user asks for that by name. It decides who can edit the game.
+- Never send `administrators` in an update. A token can't change them (`403`, and nothing is saved).
 
 ### Save results
 

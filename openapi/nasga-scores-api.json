@@ -252,7 +252,7 @@
         "tags": [
           "Games"
         ],
-        "summary": "Replace a game's details. Details left out are cleared, so start from getGame and send back everything to keep. Null photo, measurementSystem and administrators are left as they are. Show the user the changes and wait for their yes first.",
+        "summary": "Replace a game's details. Details left out are cleared, so start from getGame and send back everything to keep. Null photo, measurementSystem and administrators are left as they are. Leave administrators out: a token can't change them (403). Show the user the changes and wait for their yes first.",
         "parameters": [
           {
             "name": "id",
