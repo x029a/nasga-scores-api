@@ -215,6 +215,8 @@ catch (NasgaException error)
 | Add a class | Add `{"className": "Amateur Men B", "isCustom": false, "athletes": [...]}` to `classes` — `className` must be one of [`GET /api/classes`](05-reference-data.md) unless `isCustom` |
 | Use the right athlete when names are shared | Find their id with [search](04-athletes.md) and send it as `athleteId` |
 
+A property none of these objects expect — a typo, or a made-up event like `"goofyBalls"` — is refused with `400 Unsupported field '{name}' in ...`, listing the valid fields for that level (request, class or athlete), instead of being silently dropped. See [events](05-reference-data.md) for the nine fields an athlete's result can carry.
+
 ## Undoing a save
 
 There's no undo in the API. Results you removed get new ids if you add them again, so the safest way back is to put the old marks into a fresh sheet. `sheet-before.json` has them.

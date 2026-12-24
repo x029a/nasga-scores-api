@@ -10,7 +10,7 @@
   <a href="docs/api-reference.md"><img alt="API: REST and JSON" src="https://img.shields.io/badge/API-REST%20%2B%20JSON-C22026"></a>
   <a href="openapi/nasga-scores-api.json"><img alt="OpenAPI 3.0" src="https://img.shields.io/badge/OpenAPI-3.0-6BA539?logo=openapiinitiative&logoColor=white"></a>
   <a href="https://nasgascores.com/api-docs"><img alt="Swagger: live docs" src="https://img.shields.io/badge/Swagger-Live%20docs-85EA2D?logo=swagger&logoColor=white"></a>
-  <a href="docs/api-reference.md"><img alt="23 endpoints" src="https://img.shields.io/badge/Endpoints-23-0A7BBB"></a>
+  <a href="docs/api-reference.md"><img alt="24 endpoints" src="https://img.shields.io/badge/Endpoints-24-0A7BBB"></a>
   <a href="docs/get-an-api-token.md"><img alt="Auth: X-Api-Key" src="https://img.shields.io/badge/Auth-X--Api--Key-F28C28"></a>
   <a href="ai/README.md"><img alt="AI agents: ready" src="https://img.shields.io/badge/AI%20Agents-Ready-7B2D8E"></a>
   <br>

@@ -31,6 +31,7 @@ NASGA Scores (https://nasgascores.com) holds North American Scottish Highland Ga
 | Season rankings | `GET /api/athletes?year=&gender=&classGroup=` |
 | Classes with results, by gender | `GET /api/athletes/classes?gender=` |
 | Every class name a save will accept | `GET /api/classes` |
+| Every event field a save will accept | `GET /api/events` |
 | Find an athlete | `GET /api/athletes/search?q=` |
 | An athlete's full record | `GET /api/athletes/{id}`, then `/personal-bests`, `/ranks`, `/achievements` |
 | World records | `GET /api/world-records` |
@@ -63,6 +64,7 @@ NASGA Scores (https://nasgascores.com) holds North American Scottish Highland Ga
 **Reference**
 - `GET /api/organizations` → `[{id, name}]`
 - `GET /api/classes` → every class name a write (like saving results) will accept, the full catalog — not only ones with existing results like `/api/athletes/classes` above. Doesn't include Masters World Championship classes, which only specific organizations' games may use.
+- `GET /api/events` → the nine event fields an athlete's result can carry on a save, in order (braemar, open, hwfd, lwfd, hh, lh, sheaf, wob, caber). A save refuses any field it doesn't recognize with 400 instead of silently dropping it.
 - `GET /api/world-records` (Read token) → `[{id, className, event, wobStyle, implementWeight, implementWeightUnit, valueMeters, displayValue, athleteId, athleteName, gameId, gameName, eventDate, notes}]`. Null `implementWeight` means the class's usual implement. Compare with `valueMeters`.
 - `GET /api/dashboard/upcoming-games?limit=` (max 20) → `[{id, title, date, endDate, location, slug}]`
 - `GET /api/dashboard/top-athletes?className=Pro|Amateur|Masters|Lightweight&year=&limit=` (max 50) → `{men: [{id, name, points, photo}], women: […]}`
@@ -125,6 +127,7 @@ Answer: `{message, classes: [{id, athletes: [{scoreId, athleteId}]}]}`, in the o
 - **`scoreId`**: keep it for an existing result; 0 adds a new one. Each may appear once.
 - **`athleteId`**: search first. 0 matches the exact name, or **creates a new athlete**, so a misspelling makes a duplicate person.
 - **Places** come from the order of `athletes`. `place` is ignored. `unplaced: true` lists someone without a place.
+- **Unknown fields**: a property at the request, class or athlete level that isn't listed above (a typo, or a made-up event name) is rejected with `400 Unsupported field '{name}' in ...`, which also lists the valid fields for that level — nothing is saved. See `GET /api/events` for the nine valid event fields.
 - **Null** `notes`, `weights`, `caber` and `points` keep what's stored. `{}` clears `weights` or `caber`; `""` clears `notes`.
 - **`weights`** are pounds by event. A NASGA class can only set `sheaf`; a custom class can set any. `caber` on a class is `{lengthFt, weightLb}`.
 - **Distance marks to send**: `34' 2"`, `34-2` or `10.42m`. A bare number is metres in a metric game and decimal feet otherwise, so write the units.

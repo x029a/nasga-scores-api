@@ -524,7 +524,7 @@
     },
     {
       "name": "saveScoreSheet",
-      "description": "Save a game's WHOLE score sheet. Any class or athlete left out is DELETED. Read it with getScoreSheet, change it, and send every class and athlete back. Show the user a table of changes and wait for their yes first.",
+      "description": "Save a game's WHOLE score sheet. Any class or athlete left out is DELETED. Read it with getScoreSheet, change it, and send every class and athlete back. A field none of these objects expect (a typo, or a made-up event) is refused with a 400 listing the valid fields for that level, instead of being silently dropped. Show the user a table of changes and wait for their yes first.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -922,6 +922,15 @@
       }
     },
     {
+      "name": "listEvents",
+      "description": "List the nine event fields an athlete's result can carry on saveScoreSheet, in order (braemar, open, hwfd, lwfd, hh, lh, sheaf, wob, caber). saveScoreSheet now refuses any field it doesn't recognize, at the request, class or athlete level, with a 400 instead of silently dropping it.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
       "name": "getClassTaxonomy",
       "description": "List classes by group (Pro, Amateur, Masters and so on), with age bands.",
       "input_schema": {
@@ -1124,6 +1133,10 @@
     "listSupportedClasses": {
       "method": "GET",
       "path": "/api/classes"
+    },
+    "listEvents": {
+      "method": "GET",
+      "path": "/api/events"
     },
     "getClassTaxonomy": {
       "method": "GET",

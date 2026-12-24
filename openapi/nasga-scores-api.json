@@ -1093,6 +1093,36 @@
         "summary": "List every class name a write endpoint will accept (the full catalog, not only classes with existing results)."
       }
     },
+    "/api/events": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "listEvents",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {}
+        ],
+        "summary": "List the nine event fields an athlete's result can carry on a save, in order."
+      }
+    },
     "/api/world-records": {
       "get": {
         "tags": [

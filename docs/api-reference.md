@@ -1,6 +1,6 @@
 # API reference
 
-The 23 supported endpoints. For full field-by-field schemas, use the [OpenAPI spec](../openapi/nasga-scores-api.json) or the live [Swagger docs](https://nasgascores.com/api-docs), which also list the site's own endpoints.
+The 24 supported endpoints. For full field-by-field schemas, use the [OpenAPI spec](../openapi/nasga-scores-api.json) or the live [Swagger docs](https://nasgascores.com/api-docs), which also list the site's own endpoints.
 
 **Contents:** [Basics](#basics) · [Games](#games) · [Changing games](#changing-games) · [Athletes and rankings](#athletes-and-rankings) · [Reference data](#reference-data) · [Errors](#errors)
 
@@ -319,6 +319,12 @@ A list of names, `["Amateur Men A", …]`. Takes `gender`. Only classes that alr
 `GET /api/organizations` · Token: Optional
 
 `[{"id": 1, "name": "Example Athletics"}]`
+
+### List events
+
+`GET /api/events` · Token: Optional
+
+`["braemar", "open", "hwfd", "lwfd", "hh", "lh", "sheaf", "wob", "caber"]`. The nine event fields an athlete's result can carry on a [save](#save-the-score-sheet), in order. Unlike class names these are fixed object fields, not a free-text value — a save now refuses any property none of its objects expect (request, class or athlete level) with `400 Unsupported field '{name}' in ...`, listing the valid fields for that level, instead of silently dropping it.
 
 ### World records
 
