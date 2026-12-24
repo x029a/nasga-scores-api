@@ -365,6 +365,26 @@ The next games, soonest first. `limit` is 4 by default, up to 20. The name is ca
 
 `{"men": [{"id": 7001, "name": "John Doe", "points": "8592.66 pts", "photo": null}], "women": […]}`. `className` is `Pro` (default), `Amateur`, `Masters` or `Lightweight`; `year` is a season or `all`; `limit` is 5 by default, up to 50. `points` is text here.
 
+## Playground
+
+A private, temporary copy of the API for testing. Nothing in it reaches the live site. You can also use it in a browser at [control-tower.nasgascores.com](https://control-tower.nasgascores.com).
+
+`POST /api/sandbox/start` · Token: Write
+
+```json
+{"sessionId": "sbx_…", "expiresInSeconds": 1800, "sessionNumber": 1, "maxSessions": 5, "sessionsLeft": 4}
+```
+
+Then send `X-Sandbox-Session: <sessionId>` instead of `X-Api-Key`, and the same calls run in the playground. It starts with one organization and no games, so create a game first. Ids there are not live ids.
+
+- A session lasts 30 minutes. Each token has one: starting again returns the same session.
+- Five sessions can be open at once. When all are in use you get a 503, with `Retry-After`.
+- 401 means the session has ended. 403 means the playground doesn't have that endpoint.
+
+`DELETE /api/sandbox` with your `X-Sandbox-Session` ends the session and frees its spot at once.
+
+`GET /api/sandbox` · No token: how many sessions are left.
+
 ## Errors
 
 An error is a 4xx or 5xx status, normally with `{"message": "…"}` saying what to fix.

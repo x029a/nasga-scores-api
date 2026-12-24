@@ -134,6 +134,10 @@ Answer: `{message, classes: [{id, athletes: [{scoreId, athleteId}]}]}`, in the o
 - **Caber to send**: `12:00` or `11:30` if it turned, `45°` if it didn't. A bare 1 to 12 is refused. If the source just says "11", ask the user which it is.
 - An unreadable mark refuses the whole save: `400 {message, invalid: [{className, name, event, value, reason}]}`. Nothing is saved. Fix, show the user again, and resend.
 
+## Testing safely
+
+To try a write without touching real data, `POST /api/sandbox/start` with a Write token, then send `X-Sandbox-Session: <sessionId>` instead of `X-Api-Key`. The same calls run on a private copy that lasts 30 minutes and starts with no games. Its ids are not live ids. A 503 means all five sessions are in use. `DELETE /api/sandbox` when you finish, to free yours. A user can do the same in a browser at https://control-tower.nasgascores.com.
+
 ## Errors
 
 Errors are `{"message": "…"}`. Tell the user what it says.

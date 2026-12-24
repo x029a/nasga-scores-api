@@ -31,6 +31,7 @@
   <a href="docs/how-it-works.md">🗺️ How it works</a> •
   <a href="docs/api-reference.md">📖 API reference</a> •
   <a href="https://nasgascores.com/api-docs">🧪 Swagger</a> •
+  <a href="https://control-tower.nasgascores.com">🎮 Playground</a> •
   <a href="guides/README.md">🛠️ Guides</a> •
   <a href="ai/README.md">🤖 AI agents</a>
 </p>
@@ -51,6 +52,12 @@ For world records, or to change anything, [get a token](docs/get-an-api-token.md
 export NASGA_API_KEY="nasg_your_key_here"
 curl "https://nasgascores.com/api/world-records" -H "X-Api-Key: $NASGA_API_KEY"
 ```
+
+## Try it without changing anything
+
+[Control Tower](https://control-tower.nasgascores.com) is a playground for this API. It runs real calls on a private, temporary copy that lasts 30 minutes, and writes the code for each one in cURL, Python, C# and JavaScript. You need a token with Write to start. To use the playground from your own code, see [Playground](docs/api-reference.md#playground).
+
+<a href="https://control-tower.nasgascores.com"><img src="assets/control-tower.png" alt="Control Tower: a list of API calls, the request with its Python code, and the real response"></a>
 
 ## What you can do
 
