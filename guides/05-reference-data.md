@@ -1,9 +1,10 @@
-# World records and organizations
+# World records, organizations and supported classes
 
-World records need a token with Read permission: see [Get an API token](../docs/get-an-api-token.md). Organizations don't.
+World records need a token with Read permission: see [Get an API token](../docs/get-an-api-token.md). Organizations and classes don't.
 
 - `GET /api/world-records` gives every record by class, event and implement weight.
 - `GET /api/organizations` gives the sanctioning organizations, for a game's `organization` field.
+- `GET /api/classes` gives every class name a write endpoint (like [saving results](07-save-results.md)) will accept. Not the same as [Class names](../docs/api-reference.md#class-names) (`/api/athletes/classes`), which only lists classes that already have a recorded score.
 
 ## Python
 
@@ -17,6 +18,9 @@ for record in get("/api/world-records"):
 
 names = [org["name"] for org in get("/api/organizations")]
 print(f"\n{len(names)} organizations, including {', '.join(names[:3])}")
+
+classes = get("/api/classes")
+print(f"{len(classes)} supported classes, including {', '.join(classes[:3])}")
 ```
 
 ## TypeScript
@@ -31,6 +35,9 @@ for (const record of await get<WorldRecord[]>('/api/world-records')) {
 
 const names = (await get<Organization[]>('/api/organizations')).map((org) => org.name);
 console.log(`\n${names.length} organizations, including ${names.slice(0, 3).join(', ')}`);
+
+const classes = await get<string[]>('/api/classes');
+console.log(`${classes.length} supported classes, including ${classes.slice(0, 3).join(', ')}`);
 ```
 
 ## Node.js
@@ -45,6 +52,9 @@ for (const record of await get('/api/world-records')) {
 
 const names = (await get('/api/organizations')).map((org) => org.name);
 console.log(`\n${names.length} organizations, including ${names.slice(0, 3).join(', ')}`);
+
+const classes = await get('/api/classes');
+console.log(`${classes.length} supported classes, including ${classes.slice(0, 3).join(', ')}`);
 ```
 
 ## C#
@@ -58,6 +68,9 @@ foreach (var record in (await Nasga.GetAsync("/api/world-records")).AsArray())
 
 var names = (await Nasga.GetAsync("/api/organizations")).AsArray().Select(o => (string)o!["name"]!).ToList();
 Console.WriteLine($"\n{names.Count} organizations, including {string.Join(", ", names.Take(3))}");
+
+var classes = (await Nasga.GetAsync("/api/classes")).AsArray().Select(c => (string)c!).ToList();
+Console.WriteLine($"{classes.Count} supported classes, including {string.Join(", ", classes.Take(3))}");
 ```
 
 ## Tips
@@ -65,5 +78,6 @@ Console.WriteLine($"\n{names.Count} organizations, including {string.Join(", ", 
 - One class and event can have several records, one for each `implementWeight`. Null means the class's usual implement.
 - Compare marks with `valueMeters`, and show people `displayValue`.
 - `athleteId` is null when the record holder isn't in NASGA Scores.
+- `/api/classes` doesn't include Masters World Championship age-group classes (e.g. `Masters Men 45-49`) — those are restricted to specific organizations' games.
 
 **Next:** [Create and update a game](06-manage-games.md)

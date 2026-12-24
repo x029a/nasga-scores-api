@@ -1,6 +1,6 @@
 # API reference
 
-The 22 supported endpoints. For full field-by-field schemas, use the [OpenAPI spec](../openapi/nasga-scores-api.json) or the live [Swagger docs](https://nasgascores.com/api-docs), which also list the site's own endpoints.
+The 23 supported endpoints. For full field-by-field schemas, use the [OpenAPI spec](../openapi/nasga-scores-api.json) or the live [Swagger docs](https://nasgascores.com/api-docs), which also list the site's own endpoints.
 
 **Contents:** [Basics](#basics) · [Games](#games) · [Changing games](#changing-games) · [Athletes and rankings](#athletes-and-rankings) · [Reference data](#reference-data) · [Errors](#errors)
 
@@ -292,7 +292,7 @@ The points behind an athlete's ranking. It can take a long time to answer, so se
 
 `GET /api/athletes/classes` · Token: Optional
 
-A list of names, `["Amateur Men A", …]`. Takes `gender`. Use these when saving results.
+A list of names, `["Amateur Men A", …]`. Takes `gender`. Only classes that already have a recorded score — for the full catalog a write endpoint will accept, see [List supported classes](#list-supported-classes).
 
 ### Classes by group
 
@@ -307,6 +307,12 @@ A list of names, `["Amateur Men A", …]`. Takes `gender`. Use these when saving
 `[2026, 2025, …]`. Takes `className`, `classGroup`, `gender` and `ageBand`.
 
 ## Reference data
+
+### List supported classes
+
+`GET /api/classes` · Token: Optional
+
+`["Amateur Men A", …]`. The full catalog a write endpoint (like saving results) will accept, sorted alphabetically — not only classes that already have a score, unlike [Class names](#class-names). Doesn't include Masters World Championship age-group classes, which only specific organizations' games may use.
 
 ### List organizations
 

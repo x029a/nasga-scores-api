@@ -6,7 +6,7 @@ Step-by-step guides for people. Each has the same example in Python, TypeScript,
 2. [Read a game's results](02-game-results.md)
 3. [Season leaderboard](03-leaderboard.md)
 4. [Athletes](04-athletes.md)
-5. [World records and organizations](05-reference-data.md)
+5. [World records, organizations and supported classes](05-reference-data.md)
 6. [Create and update a game](06-manage-games.md)
 7. [Save results](07-save-results.md)
 8. [Errors and retries](08-errors-and-retries.md)

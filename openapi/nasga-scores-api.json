@@ -1063,6 +1063,36 @@
         "summary": "List sanctioning organizations."
       }
     },
+    "/api/classes": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "listSupportedClasses",
+        "security": [
+          {
+            "ApiKey": []
+          },
+          {}
+        ],
+        "summary": "List every class name a write endpoint will accept (the full catalog, not only classes with existing results)."
+      }
+    },
     "/api/world-records": {
       "get": {
         "tags": [

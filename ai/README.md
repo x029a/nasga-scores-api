@@ -5,7 +5,7 @@ Everything an AI agent needs to use the NASGA Scores API.
 | File | What it's for |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | The guide: endpoints, formats and safety rules. Give an agent this first. |
-| [`tools.json`](tools.json) | All 22 endpoints as tool definitions, for agents you build yourself |
+| [`tools.json`](tools.json) | All 23 endpoints as tool definitions, for agents you build yourself |
 | [`prompts/`](prompts) | Prompts to copy and paste |
 | [`../openapi/nasga-scores-api.json`](../openapi/nasga-scores-api.json) | The OpenAPI spec, for tools that import one |
 

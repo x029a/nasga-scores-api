@@ -29,7 +29,8 @@ NASGA Scores (https://nasgascores.com) holds North American Scottish Highland Ga
 | What's coming up | `GET /api/dashboard/upcoming-games?limit=20`, or `GET /api/games?year=` and keep future dates |
 | A game's results | `GET /api/games/{id}` |
 | Season rankings | `GET /api/athletes?year=&gender=&classGroup=` |
-| Valid class names | `GET /api/athletes/classes?gender=` |
+| Classes with results, by gender | `GET /api/athletes/classes?gender=` |
+| Every class name a save will accept | `GET /api/classes` |
 | Find an athlete | `GET /api/athletes/search?q=` |
 | An athlete's full record | `GET /api/athletes/{id}`, then `/personal-bests`, `/ranks`, `/achievements` |
 | World records | `GET /api/world-records` |
@@ -55,12 +56,13 @@ NASGA Scores (https://nasgascores.com) holds North American Scottish Highland Ga
 - `GET /api/athletes/{id}/ranks` → `{year, pending, ranks: [{className, rank, fieldSize}]}`. If `pending`, ask again in a minute.
 - `GET /api/athletes/{id}/achievements` → `{wins, podiums, games, seasons, cabersTurned, perfectCabers, bestPastRank, pending}`
 - `GET /api/athletes/{id}/ranking-breakdown` → points by event. Can be very slow; prefer `breakdown` in the leaderboard.
-- `GET /api/athletes/classes?gender=` → class names
+- `GET /api/athletes/classes?gender=` → names of classes that already have a recorded score
 - `GET /api/athletes/class-taxonomy?gender=&year=` → `[{classGroup, classes: [{id, name, displayName, ageBand}]}]`
 - `GET /api/athletes/years?className=&classGroup=&gender=&ageBand=` → seasons with results
 
 **Reference**
 - `GET /api/organizations` → `[{id, name}]`
+- `GET /api/classes` → every class name a write (like saving results) will accept, the full catalog — not only ones with existing results like `/api/athletes/classes` above. Doesn't include Masters World Championship classes, which only specific organizations' games may use.
 - `GET /api/world-records` (Read token) → `[{id, className, event, wobStyle, implementWeight, implementWeightUnit, valueMeters, displayValue, athleteId, athleteName, gameId, gameName, eventDate, notes}]`. Null `implementWeight` means the class's usual implement. Compare with `valueMeters`.
 - `GET /api/dashboard/upcoming-games?limit=` (max 20) → `[{id, title, date, endDate, location, slug}]`
 - `GET /api/dashboard/top-athletes?className=Pro|Amateur|Masters|Lightweight&year=&limit=` (max 50) → `{men: [{id, name, points, photo}], women: […]}`
@@ -119,7 +121,7 @@ Sheet: `{gameId, measurementSystem, classes: [{id, gameClassId, className, isCus
 
 Answer: `{message, classes: [{id, athletes: [{scoreId, athleteId}]}]}`, in the order sent.
 
-- **Classes** are matched by `className`. Use a name from `GET /api/athletes/classes`, or `isCustom: true` for one the games named. `id` and `gameClassId` are ignored.
+- **Classes** are matched by `className`. Use a name from `GET /api/classes`, or `isCustom: true` for one the games named. A name not in that catalog is rejected with `400 Unsupported class name`. `id` and `gameClassId` are ignored.
 - **`scoreId`**: keep it for an existing result; 0 adds a new one. Each may appear once.
 - **`athleteId`**: search first. 0 matches the exact name, or **creates a new athlete**, so a misspelling makes a duplicate person.
 - **Places** come from the order of `athletes`. `place` is ignored. `unplaced: true` lists someone without a place.

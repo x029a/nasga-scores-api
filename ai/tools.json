@@ -552,7 +552,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "The class, as NASGA names it: one of `GET /api/athletes/classes` (\"Amateur Men A\"), or with\n`isCustom` a name the games use itself (\"Mens Titans\", 2 to 80 characters). This is the class's stable\nidentity across games; the class at these particular games is the game class id in the answer."
+                      "description": "The class, as NASGA names it: one of `GET /api/classes` (\"Amateur Men A\"), or with\n`isCustom` a name the games use itself (\"Mens Titans\", 2 to 80 characters). This is the class's stable\nidentity across games; the class at these particular games is the game class id in the answer."
                     },
                     "notes": {
                       "type": [
@@ -913,6 +913,15 @@
       }
     },
     {
+      "name": "listSupportedClasses",
+      "description": "List every class name a write (like saveScoreSheet) will accept — the full catalog, not only ones with existing results like listClasses. Doesn't include Masters World Championship classes, which only specific organizations' games may use.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
       "name": "getClassTaxonomy",
       "description": "List classes by group (Pro, Amateur, Masters and so on), with age bands.",
       "input_schema": {
@@ -1111,6 +1120,10 @@
       "query": [
         "gender"
       ]
+    },
+    "listSupportedClasses": {
+      "method": "GET",
+      "path": "/api/classes"
     },
     "getClassTaxonomy": {
       "method": "GET",

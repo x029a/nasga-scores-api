@@ -212,7 +212,7 @@ catch (NasgaException error)
 | Change a place | Move the athlete within `athletes`. The first is 1st. |
 | List someone without a place | Set `"unplaced": true` |
 | Remove a result | Take the athlete out of the list |
-| Add a class | Add `{"className": "Amateur Men B", "isCustom": false, "athletes": [...]}` to `classes` |
+| Add a class | Add `{"className": "Amateur Men B", "isCustom": false, "athletes": [...]}` to `classes` — `className` must be one of [`GET /api/classes`](05-reference-data.md) unless `isCustom` |
 | Use the right athlete when names are shared | Find their id with [search](04-athletes.md) and send it as `athleteId` |
 
 ## Undoing a save
