@@ -57,7 +57,12 @@ curl "https://nasgascores.com/api/world-records" -H "X-Api-Key: $NASGA_API_KEY"
 
 [Control Tower](https://control-tower.nasgascores.com) is a playground for this API. It runs real calls on a private, temporary copy that lasts 30 minutes, and writes the code for each one in cURL, Python, C# and JavaScript. You need a token with Write to start. To use the playground from your own code, see [Playground](docs/api-reference.md#playground).
 
-<a href="https://control-tower.nasgascores.com"><img src="assets/control-tower.png" alt="Control Tower: a list of API calls, the request with its Python code, and the real response"></a>
+<a href="https://control-tower.nasgascores.com"><img src="assets/control-tower-framed.png" alt="Control Tower: a list of API calls, and the Create a game request with its cURL code"></a>
+
+<p align="center">
+  <a href="https://control-tower.nasgascores.com"><img src="assets/control-tower-response-framed.png" width="49%" alt="The List events call with its Python code and the real response"></a>
+  <a href="https://control-tower.nasgascores.com"><img src="assets/control-tower-activity-framed.png" width="49%" alt="What the status codes mean, your games and results, and the calls you've made"></a>
+</p>
 
 ## What you can do
 
