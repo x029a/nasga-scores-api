@@ -4,7 +4,7 @@ You need a token with **Read and Write**. These examples change the live site, s
 
 ## Create a game
 
-`POST /api/games` creates a game and makes you its admin. Then add classes and results with [Save results](07-save-results.md).
+`POST /api/games` creates a game and makes you its admin. It needs a name, a city and a country; a US state or Canadian province can stand in for the country. Then add classes and results with [Save results](07-save-results.md).
 
 ### Python
 

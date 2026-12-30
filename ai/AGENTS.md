@@ -93,7 +93,7 @@ Marks are text. `null` means none.
 
 ### Create a game
 
-`POST /api/games` with `{eventName, startDate, endDate?, streetAddress?, city?, state?, zip?, country?, measurementSystem?, organization?, description?, websiteUrl?, registrationUrl?, externalLinks?: [{url, label}]}` → `{id, name, location, slug, …}`. `eventName` is required; always send `startDate` (`2027-06-12T09:00:00`, local, no zone) too. The user becomes the game's admin. Add classes and results afterwards with the score sheet.
+`POST /api/games` with `{eventName, startDate, endDate?, streetAddress?, city, state?, zip?, country, measurementSystem?, organization?, description?, websiteUrl?, registrationUrl?, externalLinks?: [{url, label}]}` → `{id, name, location, slug, …}`. `eventName`, `city` and `country` are required (a US state or Canadian province in `state` can stand in for the country), or it answers 400; always send `startDate` (`2027-06-12T09:00:00`, local, no zone) too. The user becomes the game's admin. Add classes and results afterwards with the score sheet.
 
 First search for the game, in case it already exists.
 

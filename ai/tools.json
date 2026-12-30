@@ -85,7 +85,7 @@
                   "string",
                   "null"
                 ],
-                "description": "City."
+                "description": "City or town. Required to create a game."
               },
               "state": {
                 "type": [
@@ -106,7 +106,7 @@
                   "string",
                   "null"
                 ],
-                "description": "Country name or two-letter code; \"United States\" when left out."
+                "description": "Country name or two-letter code. Required to create a game, unless the state is a US state or Canadian province, which says it."
               },
               "measurementSystem": {
                 "type": [
@@ -333,7 +333,7 @@
                   "string",
                   "null"
                 ],
-                "description": "City."
+                "description": "City or town. Required to create a game."
               },
               "state": {
                 "type": [
@@ -354,7 +354,7 @@
                   "string",
                   "null"
                 ],
-                "description": "Country name or two-letter code; \"United States\" when left out."
+                "description": "Country name or two-letter code. Required to create a game, unless the state is a US state or Canadian province, which says it."
               },
               "measurementSystem": {
                 "type": [

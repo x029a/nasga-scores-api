@@ -149,14 +149,14 @@ Answers `{"canEdit": true, "role": "Admin"}`. `role` appears only when you have 
 
 `POST /api/games` · Token: Write
 
-You become the game's admin. Only `eventName` is required, but send `startDate` too, or the game won't appear under any year.
+You become the game's admin. `eventName`, `city` and `country` are required. Send `startDate` too, or the game won't appear under any year.
 
 | Field | |
 |---|---|
 | `eventName` | The games' name |
 | `startDate`, `endDate` | `2026-06-13` or `2026-06-13T09:00:00` |
 | `streetAddress`, `city`, `state`, `zip` | For the US, Canada and Australia, `state` must be a real state or province |
-| `country` | Name or two-letter code. "United States" if left out. |
+| `country` | Name or two-letter code. Can be left out when `state` is a US state or Canadian province |
 | `measurementSystem` | `imperial` or `metric`. The country's usual one if left out. |
 | `organization` | A name from [`GET /api/organizations`](#list-organizations) |
 | `description`, `websiteUrl`, `registrationUrl` | |

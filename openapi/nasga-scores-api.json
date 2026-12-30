@@ -2126,7 +2126,7 @@
           },
           "city": {
             "type": "string",
-            "description": "City.",
+            "description": "City or town. Required to create a game.",
             "nullable": true
           },
           "state": {
@@ -2141,7 +2141,7 @@
           },
           "country": {
             "type": "string",
-            "description": "Country name or two-letter code; \"United States\" when left out.",
+            "description": "Country name or two-letter code. Required to create a game, unless the state is a US state or Canadian province, which says it.",
             "nullable": true
           },
           "measurementSystem": {
